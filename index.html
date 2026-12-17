@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anime Indian</title>
+<meta name="claude:search" content="An anime library of well-known series. Visitors search titles, filter by genre, see the year each first aired and save a watchlist. Bold poster-style design.">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef2ff;--card:#fff;--ink:#17163b;--soft:#55547a;--hot:#d91e63;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#12112b;--card:#1e1d42;--ink:#f1f0ff;--soft:#b4b2dc;--hot:#ff6b9d}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#12112b;--card:#1e1d42;--ink:#f1f0ff;--soft:#b4b2dc;--hot:#ff6b9d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New",sans-serif}
+main,header,footer{max-width:1000px;margin:auto;padding:16px 20px}
+h1,h2,h3,.logo{font-family:"Dela Gothic One",sans-serif;font-weight:400;line-height:1.2;margin:0}
+h1{font-size:clamp(2rem,6vw,3.6rem)} h2{margin:40px 0 16px}
+header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+a{color:inherit;margin-right:16px}
+.hero{background:linear-gradient(#2b2a8f,#c2367f 70%,#ffab6b);color:#fff;border-radius:24px;padding:48px 28px 120px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#ffe9a8;right:8%;bottom:-60px}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:70px;background:#17163b;clip-path:polygon(0 60%,12% 20%,25% 70%,40% 30%,55% 80%,72% 40%,86% 65%,100% 10%,100% 100%,0 100%)}
+.hero p{max-width:45ch}
+button,input,select{font:inherit;border-radius:99px;border:2px solid var(--ink);padding:6px 16px;background:var(--card);color:var(--ink)}
+button{cursor:pointer}button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:var(--bg)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px}
+article{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.art{height:240px;border:0;border-radius:0;color:#fff;font:5rem "Dela Gothic One",sans-serif;writing-mode:vertical-rl;text-shadow:4px 4px 0 #0005}
+.info{padding:14px;flex:1;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.info h3{font-size:1.05rem}.info small{color:var(--soft);flex:1}
+dialog{background:var(--card);color:var(--ink);border:0;border-radius:20px;max-width:420px;padding:24px}
+dialog::backdrop{background:#000a}
+footer{color:var(--soft);margin-top:40px}
+</style>
+</head>
+<body>
+<header><span class="logo">Anime Indian</span><nav><a href="#shows">Shows</a></nav></header>
+<main>
+<section class="hero"><h1>Find your next favorite anime</h1><p>Search popular series, filter by genre and save what you want to watch.</p></section>
+<h2 id="shows">Anime library</h2>
+<p id="n" aria-live="polite"></p>
+<div class="tools"><input id="q" type="search" placeholder="Search titles" aria-label="Search titles"><select id="g" aria-label="Genre"></select><button id="h" aria-pressed="false">Hindi dubbed</button><button id="w" aria-pressed="false">My watchlist</button></div>
+<div class="grid" id="grid"></div>
+</main>
+<footer>A selection of well-known anime, not a complete catalogue. Hindi dub labels cover Crunchyroll India, based on Anime Mirchi’s list, December 2026.</footer>
+<dialog id="d"><h3></h3><p></p><form method="dialog"><button>Close</button></form></dialog>
+<script>
+const groups={
+"Action":["刃","#1d2671","#c33764","Naruto 2002;Naruto: Shippuden 2007;Bleach 2004;One Piece 1999;Dragon Ball 1986;Dragon Ball Z 1989;Dragon Ball Super 2015;Attack on Titan 2013;Demon Slayer 2019;Jujutsu Kaisen 2020;My Hero Academia 2016;Hunter x Hunter 2011;Fullmetal Alchemist: Brotherhood 2009;Black Clover 2017;Chainsaw Man 2022;One-Punch Man 2015;Tokyo Ghoul 2014;Fire Force 2019;Solo Leveling 2024;Dandadan 2024;Mob Psycho 100 2016;Akame ga Kill! 2014;Soul Eater 2008;Gintama 2006;Kaiju No. 8 2024"],
+"Fantasy":["魔","#41295a","#8e44ad","Frieren: Beyond Journey’s End 2023;Sword Art Online 2012;Re:Zero 2016;Mushoku Tensei 2021;That Time I Got Reincarnated as a Slime 2018;Overlord 2015;Fairy Tail 2009;The Seven Deadly Sins 2014;Magi 2012;Made in Abyss 2017;Delicious in Dungeon 2024;The Rising of the Shield Hero 2019;No Game No Life 2014;KonoSuba 2016;The Apothecary Diaries 2023;Inuyasha 2000;Yu Yu Hakusho 1992;Noragami 2014"],
+"Sci-fi":["星","#0f2027","#2c7a96","Cowboy Bebop 1998;Steins;Gate 2011;Neon Genesis Evangelion 1995;Code Geass 2006;Psycho-Pass 2012;Dr. Stone 2019;Trigun 1998;Ghost in the Shell: Stand Alone Complex 2002;Gurren Lagann 2007;Mobile Suit Gundam 1979;Cyberpunk: Edgerunners 2022;Parasyte 2014;86 Eighty-Six 2021;Vivy 2021"],
+"Sports":["球","#11694e","#3a9d5d","Haikyu!! 2014;Kuroko’s Basketball 2012;Slam Dunk 1993;Blue Lock 2022;Hajime no Ippo 2000;Free! 2013;Yuri on Ice 2016;Ace of Diamond 2013;Run with the Wind 2018;Captain Tsubasa 1983"],
+"Comedy":["笑","#c31432","#f37335","Spy x Family 2022;Kaguya-sama: Love Is War 2019;The Disastrous Life of Saiki K. 2016;Nichijou 2011;Grand Blue 2018;Ouran High School Host Club 2006;Ranma ½ 1989;Doraemon 1979;Crayon Shin-chan 1992;Bocchi the Rock! 2022;Daily Lives of High School Boys 2012"],
+"Romance":["恋","#a8325e","#e0679a","Your Lie in April 2014;Toradora! 2008;Fruits Basket 2019;Horimiya 2021;Clannad 2007;My Dress-Up Darling 2022;Kimi ni Todoke 2009;Sailor Moon 1992;Nana 2006;The Dangers in My Heart 2023"],
+"Thriller":["闇","#16161d","#6b1f3a","Death Note 2006;Monster 2004;Erased 2016;The Promised Neverland 2019;Another 2012;Future Diary 2011;Terror in Resonance 2014;Odd Taxi 2021;Summertime Rendering 2022;Oshi no Ko 2023"],
+"Slice of life":["日","#b24a14","#e8a020","K-On! 2009;Anohana 2011;March Comes In Like a Lion 2016;Violet Evergarden 2018;Barakamon 2014;Laid-Back Camp 2018;Mushishi 2005;Natsume’s Book of Friends 2008;A Place Further than the Universe 2018;Hyouka 2012"]};
+const shows=Object.entries(groups).flatMap(([g,[k,a,b,l]])=>l.split(/(?<=\d{4});/).map(x=>[x.slice(0,-5),k,g,+x.slice(-4),a,b])).sort((x,y)=>x[0].localeCompare(y[0]));
+const $=id=>document.getElementById(id);
+const hindi=new Set("Naruto;Naruto: Shippuden;One Piece;Demon Slayer;Jujutsu Kaisen;My Hero Academia;Fullmetal Alchemist: Brotherhood;Black Clover;Chainsaw Man;One-Punch Man;Tokyo Ghoul;Fire Force;Solo Leveling;Dandadan;Kaiju No. 8;Frieren: Beyond Journey’s End;Sword Art Online;Re:Zero;Mushoku Tensei;That Time I Got Reincarnated as a Slime;Overlord;The Rising of the Shield Hero;KonoSuba;The Apothecary Diaries;Code Geass;Dr. Stone;Haikyu!!;Blue Lock;Yuri on Ice;Spy x Family;Horimiya;My Dress-Up Darling".split(/;(?!Gate)/));
+let saved=[],only=false,dub=false;
+try{saved=JSON.parse(localStorage.getItem("watch"))||[]}catch(e){}
+$("g").innerHTML=["All genres",...Object.keys(groups)].map(g=>`<option>${g}</option>`).join("");
+function render(){
+ const q=$("q").value.toLowerCase(),g=$("g").value;
+ const list=shows.filter(s=>s[0].toLowerCase().includes(q)&&(g=="All genres"||s[2]==g)&&(!only||saved.includes(s[0]))&&(!dub||hindi.has(s[0])));
+ $("n").textContent=list.length+" titles";
+ $("grid").innerHTML=list.map(s=>{const i=shows.indexOf(s),on=saved.includes(s[0]);return `<article><button class="art" data-open="${i}" aria-label="Details for ${s[0]}" style="background:linear-gradient(160deg,${s[4]},${s[5]})">${s[1]}</button><div class="info"><h3>${s[0]}</h3><small>${s[2]}, ${s[3]}${hindi.has(s[0])?"<br>Hindi dub":""}</small><button data-save="${i}" aria-pressed="${on}">${on?"Saved":"Save"}</button></div></article>`}).join("")||`<p>${only&&!saved.length?"Your watchlist is empty. Press Save on any show.":"No shows match. Try another title or genre."}</p>`;
+}
+$("grid").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.open){const s=shows[b.dataset.open];$("d").querySelector("h3").textContent=s[0];$("d").querySelector("p").textContent=s[2]+" anime, first aired in "+s[3]+"."+(hindi.has(s[0])?" Hindi dub on Crunchyroll India (may not cover every season).":"");$("d").showModal()}
+ else{const t=shows[b.dataset.save][0];saved=saved.includes(t)?saved.filter(x=>x!=t):[...saved,t];try{localStorage.setItem("watch",JSON.stringify(saved))}catch(e){}render()}};
+$("q").oninput=$("g").onchange=render;
+$("h").onclick=()=>{dub=!dub;$("h").setAttribute("aria-pressed",dub);render()};
+$("w").onclick=()=>{only=!only;$("w").setAttribute("aria-pressed",only);render()};
+render();
+</script>
+</body>
+</html>
