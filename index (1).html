@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17132f">
+<title>Anime Indian — Discover Anime</title>
+<style>
+:root{--bg:#f1f2ff;--ink:#191735;--muted:#6e6b86;--pink:#e52d79;--purple:#392b91;--card:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#17132ff2;color:#fff;padding:14px max(18px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;backdrop-filter:blur(12px)}
+.logo{font-size:20px;font-weight:900;letter-spacing:.3px}.logo span{color:#ff70ad}nav{display:flex;gap:8px;flex-wrap:wrap}nav a{color:#fff;text-decoration:none;padding:8px 11px;border-radius:20px;font-size:13px}nav a:hover{background:#ffffff20}
+main{max-width:1180px;margin:auto;padding:22px 18px 55px}
+.hero{border-radius:26px;padding:clamp(28px,6vw,66px);color:white;background:radial-gradient(circle at 82% 75%,#ffcc88 0 9%,transparent 9.3%),linear-gradient(135deg,#30248a,#a92d86 60%,#f17b88);position:relative;overflow:hidden;min-height:260px}
+.hero:after{content:"";position:absolute;left:-5%;right:-5%;height:65px;bottom:-35px;background:#17132f;border-radius:50% 50% 0 0}
+.hero h1{font-size:clamp(32px,6vw,58px);line-height:1.04;max-width:600px;margin:0 0 14px}.hero p{font-size:16px;line-height:1.6;max-width:570px;margin:0;color:#fff}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:32px 0 14px}.section-head h2{margin:0;font-size:26px}.sub{color:var(--muted);font-size:13px;margin-top:4px}
+.controls{display:grid;grid-template-columns:minmax(150px,1fr) minmax(130px,190px) minmax(130px,190px);gap:10px;margin:16px 0}
+input,select,button{font:inherit}input,select{min-width:0;padding:13px 15px;border:1.5px solid #d7d5e8;border-radius:15px;background:white;color:var(--ink);outline:none}input:focus,select:focus{border-color:var(--purple)}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}.pill,.action{border:1.5px solid var(--ink);background:white;color:var(--ink);padding:10px 16px;border-radius:30px;cursor:pointer}.pill.active,.action.primary{background:var(--pink);border-color:var(--pink);color:white}.pill:hover,.action:hover{transform:translateY(-1px)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.card{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 5px 18px #27204b0b;display:flex;flex-direction:column;min-width:0}.poster{width:100%;aspect-ratio:3/4;object-fit:cover;background:linear-gradient(135deg,#263b56,#8d347f);display:block}.info{padding:13px;display:flex;flex-direction:column;gap:7px;flex:1}.info h3{font-size:16px;line-height:1.25;margin:0}.meta{font-size:12px;color:var(--muted)}.tag{display:inline-block;background:#fce4ef;color:#a41e5c;border-radius:20px;padding:4px 8px;font-size:11px;width:max-content}.card-actions{display:flex;gap:7px;margin-top:auto;padding-top:5px}.small{padding:8px 12px;font-size:12px}.empty,.status{padding:24px;text-align:center;color:var(--muted);grid-column:1/-1}.more-wrap{text-align:center;margin:24px}.note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:20px}
+footer{background:#17132f;color:#d8d4ee;padding:24px;text-align:center;font-size:12px}
+dialog{border:0;border-radius:22px;padding:0;width:min(720px,calc(100% - 28px));max-height:88vh;box-shadow:0 20px 70px #0006;color:var(--ink)}dialog::backdrop{background:#09071acc;backdrop-filter:blur(3px)}.modal{display:grid;grid-template-columns:190px 1fr;gap:20px;padding:22px}.modal img{width:100%;border-radius:14px;max-height:290px;object-fit:cover}.modal h2{margin:0 0 8px}.modal p{font-size:14px;line-height:1.6;color:#514e68}.close{float:right;border:0;background:#eeeaf7;border-radius:50%;width:34px;height:34px;font-size:20px;cursor:pointer}.modal-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){header{align-items:flex-start;flex-direction:column}nav{gap:3px}nav a{padding:7px 9px}.controls{grid-template-columns:1fr 1fr}.controls input{grid-column:1/-1}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.info{padding:11px}.info h3{font-size:14px}.hero{min-height:270px}.modal{grid-template-columns:100px 1fr;padding:15px;gap:13px}.modal img{max-height:190px}}
+</style>
+</head>
+<body>
+<header><div class="logo">ANIME <span>INDIAN</span></div><nav><a href="#home">Home</a><a href="#library">Explore</a><a href="#library" id="dubNav">Hindi Dub</a><a href="#library" id="savedNav">My List</a></nav></header>
+<main id="home">
+<section class="hero"><h1>Find your next favorite anime.</h1><p>Explore popular anime, read story summaries, discover Hindi-dubbed titles and save what you want to watch.</p></section>
+<section id="library">
+<div class="section-head"><div><h2>Anime Library</h2><div class="sub" id="count">Loading anime…</div></div></div>
+<div class="controls"><input id="search" placeholder="Search anime titles…" aria-label="Search anime"><select id="genre"><option value="">All genres</option></select><select id="sort"><option value="popular">Most popular</option><option value="title">Title A–Z</option><option value="year">Newest first</option></select></div>
+<div class="filters"><button class="pill active" id="allBtn">All Anime</button><button class="pill" id="dubBtn">Hindi Dubbed</button><button class="pill" id="watchBtn">My Watchlist</button></div>
+<div class="grid" id="grid"><div class="status">Loading anime posters and details…</div></div>
+<div class="more-wrap"><button class="action primary" id="moreBtn">Load more anime</button></div>
+<p class="note">Anime details, synopsis and posters are loaded from the public Jikan/MyAnimeList data API. Hindi-dub labels are a curated guide, not a guarantee that every season is dubbed or currently available. Availability changes by platform and region. Anime Indian does not host or stream episodes.</p>
+</section>
+</main>
+<footer>© Anime Indian · Anime discovery made for fans in India</footer>
+<dialog id="details"><div class="modal"><img id="mPoster" alt="Anime poster"><div><button class="close" id="closeModal" aria-label="Close">×</button><h2 id="mTitle"></h2><div class="meta" id="mMeta"></div><p id="mSynopsis"></p><div id="mTags"></div><div class="modal-buttons"><a class="action primary" id="watchLink" target="_blank" rel="noopener">Find legal watch options</a><button class="action" id="saveModal">Save to My List</button></div></div></div></dialog>
+<script>
+const API='https://api.jikan.moe/v4';
+const hindiDubbed=new Set(['Naruto','Naruto: Shippuden','One Piece','Demon Slayer: Kimetsu no Yaiba','Jujutsu Kaisen','Attack on Titan','My Hero Academia','Black Clover','Chainsaw Man','Solo Leveling','Spy x Family','Dragon Ball Z','Death Note','Pokémon','Pokémon the Series','Haikyu!!','Blue Lock','Tokyo Revengers','The Seven Deadly Sins','Vinland Saga','Dr. Stone','Beyblade','Shinchan','Crayon Shin-chan','Boruto: Naruto Next Generations','Mob Psycho 100','Hunter x Hunter (2011)','Fullmetal Alchemist: Brotherhood']);
+const grid=document.getElementById('grid'),search=document.getElementById('search'),genre=document.getElementById('genre'),sort=document.getElementById('sort');
+let anime=[],page=1,mode='all',loading=false,hasMore=true,selected=null;
+let saved=new Set(JSON.parse(localStorage.getItem('animeIndianSaved')||'[]'));
+const slug=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+function isDub(a){return [...hindiDubbed].some(n=>slug(a.title_english||a.title).includes(slug(n))||slug(n).includes(slug(a.title_english||a.title)));}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function updateGenres(){let vals=[...new Set(anime.flatMap(a=>(a.genres||[]).map(g=>g.name)))].sort();let old=genre.value;genre.innerHTML='<option value="">All genres</option>'+vals.map(v=>`<option>${esc(v)}</option>`).join('');genre.value=old;}
+async function load(){if(loading||!hasMore)return;loading=true;document.getElementById('moreBtn').textContent='Loading…';try{let r=await fetch(`${API}/top/anime?page=${page}&limit=24`);if(!r.ok)throw Error('API busy');let j=await r.json();let incoming=j.data||[];anime.push(...incoming.filter(x=>!anime.some(a=>a.mal_id===x.mal_id)));hasMore=!!j.pagination?.has_next_page;page++;updateGenres();render();}catch(e){if(!anime.length)grid.innerHTML='<div class="empty">Anime list could not load right now. Check your internet connection and refresh the page.</div>';document.getElementById('count').textContent='Could not connect to anime database';}finally{loading=false;document.getElementById('moreBtn').textContent=hasMore?'Load more anime':'You reached the end';document.getElementById('moreBtn').disabled=!hasMore;}}
+function render(){let q=slug(search.value),g=genre.value;let items=anime.filter(a=>(!q||slug(a.title+' '+a.title_english).includes(q))&&(!g||(a.genres||[]).some(x=>x.name===g))&&(mode!=='dub'||isDub(a))&&(mode!=='saved'||saved.has(String(a.mal_id))));if(sort.value==='title')items.sort((a,b)=>(a.title_english||a.title).localeCompare(b.title_english||b.title));if(sort.value==='year')items.sort((a,b)=>(b.year||0)-(a.year||0));document.getElementById('count').textContent=`${items.length} titles shown · ${anime.length} loaded`;grid.innerHTML=items.length?items.map(a=>{let title=a.title_english||a.title,poster=a.images?.jpg?.large_image_url||a.images?.jpg?.image_url||'';return `<article class="card"><img class="poster" loading="lazy" src="${esc(poster)}" alt="${esc(title)} poster" onerror="this.style.visibility='hidden'"><div class="info"><h3>${esc(title)}</h3><div class="meta">${esc((a.genres||[]).slice(0,2).map(x=>x.name).join(', ')||'Anime')} · ${a.year||'Year unknown'}</div>${isDub(a)?'<span class="tag">Hindi dub guide</span>':''}<div class="card-actions"><button class="action small" onclick="openDetails(${a.mal_id})">Details</button><button class="action small ${saved.has(String(a.mal_id))?'primary':''}" onclick="toggleSave(${a.mal_id})">${saved.has(String(a.mal_id))?'Saved':'Save'}</button></div></div></article>`}).join(''):'<div class="empty">No titles match this filter. Try another search or category.</div>';}
+function toggleSave(id){let key=String(id);saved.has(key)?saved.delete(key):saved.add(key);localStorage.setItem('animeIndianSaved',JSON.stringify([...saved]));render();if(selected?.mal_id===id)document.getElementById('saveModal').textContent=saved.has(key)?'Saved to My List':'Save to My List';}
+window.toggleSave=toggleSave;
+function openDetails(id){selected=anime.find(a=>a.mal_id===id);if(!selected)return;let title=selected.title_english||selected.title;document.getElementById('mPoster').src=selected.images?.jpg?.large_image_url||'';document.getElementById('mTitle').textContent=title;document.getElementById('mMeta').textContent=`${(selected.genres||[]).map(x=>x.name).join(' · ')} | ${selected.year||'Year unknown'} | ${selected.episodes||'?'} episodes`;document.getElementById('mSynopsis').textContent=selected.synopsis||'Synopsis is not available.';document.getElementById('mTags').innerHTML=isDub(selected)?'<span class="tag">Hindi dub guide — verify season availability</span>':'';document.getElementById('watchLink').href='https://www.justwatch.com/in/search?q='+encodeURIComponent(title);document.getElementById('saveModal').textContent=saved.has(String(id))?'Saved to My List':'Save to My List';document.getElementById('details').showModal();}
+window.openDetails=openDetails;
+document.getElementById('saveModal').onclick=()=>selected&&toggleSave(selected.mal_id);
+document.getElementById('closeModal').onclick=()=>document.getElementById('details').close();
+document.getElementById('allBtn').onclick=()=>setMode('all');document.getElementById('dubBtn').onclick=()=>setMode('dub');document.getElementById('watchBtn').onclick=()=>setMode('saved');
+function setMode(m){mode=m;['allBtn','dubBtn','watchBtn'].forEach((id,i)=>document.getElementById(id).classList.toggle('active',['all','dub','saved'][i]===m));render();}
+document.getElementById('dubNav').onclick=()=>setMode('dub');document.getElementById('savedNav').onclick=()=>setMode('saved');
+[search,genre,sort].forEach(el=>el.addEventListener('input',render));document.getElementById('moreBtn').onclick=load;
+load();
+</script>
+</body></html>
